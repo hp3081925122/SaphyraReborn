@@ -39,3 +39,11 @@ type = "optional"
 versionRange = "*"
 ordering = "NONE"
 side = "CLIENT"
+
+
+[[dependencies."${mod_id}"]]
+modId = "hpslib"
+type = "required"
+versionRange = "${hpslib_version_range}"
+ordering = "AFTER"
+side = "BOTH"

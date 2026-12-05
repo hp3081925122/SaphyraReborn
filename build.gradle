@@ -83,6 +83,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
+    implementation "org.hp.hpslib:hpslib:${project.hpslib_version}"
     implementation "maven.modrinth:8BmcQJ2H:2s1O42FX"
     implementation "maven.modrinth:u6dRKJwZ:hvy9mHtw"
     implementation "maven.modrinth:nvQzSEkH:dVB8U7Td"
@@ -101,7 +102,8 @@ tasks.withType(ProcessResources).configureEach {
             mod_license: project.mod_license,
             mod_version: project.mod_version,
             mod_authors: project.mod_authors,
-            mod_description: project.mod_description
+            mod_description: project.mod_description,
+            hpslib_version_range: project.hpslib_version_range
     ]
     inputs.properties replaceProperties
 

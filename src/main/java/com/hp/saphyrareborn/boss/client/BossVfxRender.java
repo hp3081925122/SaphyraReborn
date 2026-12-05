@@ -1,21 +1,15 @@
 package com.hp.saphyrareborn.boss.client;
 
 import com.hp.saphyrareborn.MokelsBossfightSaphyraMod;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -23,27 +17,14 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
+import org.hp.hpslib.camera.HpsCameraShake;
+import org.hp.hpslib.render.vfx.HpsVfxRenderTypes;
 import org.joml.Vector3f;
 
-@EventBusSubscriber(modid = MokelsBossfightSaphyraMod.MODID, value = Dist.CLIENT)
 public final class BossVfxRender {
-    public static final RenderPipeline GLOW_PIPELINE = RenderPipelines.LIGHTNING.toBuilder()
-            .withLocation(Identifier.fromNamespaceAndPath(MokelsBossfightSaphyraMod.MODID, "pipeline/boss_glow"))
-            .withCull(false)
-            .build();
-    public static final RenderType GLOW = RenderType.create("saphyra_boss_glow", RenderSetup.builder(GLOW_PIPELINE)
-            .setOutputTarget(OutputTarget.WEATHER_TARGET)
-            .sortOnUpload()
-            .createRenderSetup());
+    public static final RenderType GLOW = HpsVfxRenderTypes.solidAdditiveGlow();
     public static final double RENDER_RANGE_SQR = 128.0 * 128.0;
 
     public static final Identifier BEAM_STRIP = vfxTex("boss_beam_strip");
@@ -73,9 +54,6 @@ public final class BossVfxRender {
     public static final Identifier RUNE_CIRCLE = vfxTex("rune_circle");
     public static final Identifier SUN = vfxTex("sun");
 
-    private static float shake;
-    private static ClientLevel lastLevel;
-
     private BossVfxRender() {
     }
 
@@ -83,52 +61,12 @@ public final class BossVfxRender {
         return Identifier.fromNamespaceAndPath(MokelsBossfightSaphyraMod.MODID, "textures/vfx/" + name + ".png");
     }
 
-    @SubscribeEvent
-    public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(GLOW_PIPELINE);
-    }
-
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level != lastLevel) {
-            shake = 0.0f;
-            lastLevel = mc.level;
-        }
-        if (mc.isPaused()) {
-            return;
-        }
-        shake *= 0.82f;
-        if (shake < 0.01f) {
-            shake = 0.0f;
-        }
-    }
-
-    @SubscribeEvent
-    public static void onCamera(ViewportEvent.ComputeCameraAngles event) {
-        if (shake <= 0.0f) {
-            return;
-        }
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) {
-            return;
-        }
-        float t = mc.player.tickCount + (float) event.getPartialTick();
-        event.setYaw(event.getYaw() + Mth.sin(t * 2.7f) * shake * 1.6f);
-        event.setPitch(event.getPitch() + Mth.cos(t * 3.1f) * shake * 1.2f);
-        event.setRoll(event.getRoll() + Mth.sin(t * 1.9f) * shake);
-    }
-
+    // 委托 HPSlib 全局镜头震动引擎处理，统一距离衰减、多震源融合与全局开关配置。
     public static void addShake(double x, double y, double z, float intensity, double range) {
-        Player player = Minecraft.getInstance().player;
-        if (player == null) {
+        if (intensity <= 0.0f || range <= 0.0) {
             return;
         }
-        double d = Math.sqrt(player.distanceToSqr(x, y, z));
-        if (d >= range) {
-            return;
-        }
-        shake = Math.min(1.5f, Math.max(shake, (float) (intensity * (1.0 - d / range))));
+        HpsCameraShake.shakeAt(x, y, z, range, Mth.clamp(intensity * 0.75f, 0.0f, 1.0f));
     }
 
     public static float clamp01(float v) {
@@ -194,7 +132,7 @@ public final class BossVfxRender {
                 if (list.isEmpty()) {
                     continue;
                 }
-                RenderType type = RenderTypes.entityTranslucentEmissive(entry.getKey());
+                RenderType type = HpsVfxRenderTypes.translucentEmissive(entry.getKey());
                 collector.submitCustomGeometry(poseStack, type, (pose, vc) -> {
                     for (TexQuad q : list) {
                         emit(vc, pose, q.x0, q.y0, q.z0, q.u0, q.v0, q.r0, q.g0, q.b0, q.a0);

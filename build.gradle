@@ -79,6 +79,7 @@ dependencies {
     minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${project.minecraft_version}:4.8.4")
+    implementation "org.hp.hpslib:hpslib:${project.hpslib_version}"
     implementation fg.deobf("curse.maven:jei-238222:8778011")
     if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('server') }) {
         runtimeOnly fg.deobf("curse.maven:just-enough-characters-250702:8771525")
@@ -99,7 +100,8 @@ tasks.named('processResources', ProcessResources).configure {
             mod_license: project.mod_license,
             mod_version: project.mod_version,
             mod_authors: project.mod_authors,
-            mod_description: project.mod_description
+            mod_description: project.mod_description,
+            hpslib_version_range: project.hpslib_version_range
     ]
     inputs.properties replaceProperties
 

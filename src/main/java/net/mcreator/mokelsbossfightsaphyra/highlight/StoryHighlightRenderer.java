@@ -1,18 +1,20 @@
 package com.hp.saphyrareborn.highlight;
 
 import com.hp.saphyrareborn.MokelsBossfightSaphyraMod;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import java.util.List;
+import java.util.OptionalDouble;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -20,29 +22,59 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import org.joml.Matrix4f;
 
-import java.util.List;
-
-/**
- * Draws a see-through highlight on story blocks: a translucent filled box plus a thick solid outline,
- * both with the depth test switched off. Gold = container with a story item, aqua = block to use next.
- */
+// 剧情方块透视高亮渲染器：半透明填充箱体加粗线框，金色为剧情容器，青色为目标方块，紫色为钥匙锁
 @EventBusSubscriber(modid = MokelsBossfightSaphyraMod.MODID, value = Dist.CLIENT)
 public final class StoryHighlightRenderer {
     private static final double MAX_DIST_SQR = 64.0 * 64.0;
     private static final float FILL_ALPHA = 0.28f;
     private static final float LINE_WIDTH = 4.0f;
+    private static final int FULL_BRIGHT = 0x00F000F0;
     private static final float[] GOLD = {1.0f, 0.75f, 0.0f};
     private static final float[] AQUA = {0.1f, 0.9f, 1.0f};
     private static final float[] VIOLET = {0.85f, 0.3f, 1.0f};
+    private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
+
+    // 使用原版实体发光管线与粒子目标，确保在 Iris 等光影下正常渲染且可透视显示
+    private static final class HighlightTypes extends RenderType {
+        private static final RenderType FILL = create("saphyra_story_highlight_fill",
+                DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, true,
+                CompositeState.builder()
+                        .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+                        .setTextureState(new TextureStateShard(WHITE, false, false))
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setLightmapState(LIGHTMAP)
+                        .setOverlayState(OVERLAY)
+                        .setDepthTestState(NO_DEPTH_TEST)
+                        .setWriteMaskState(COLOR_WRITE)
+                        .setOutputState(PARTICLES_TARGET)
+                        .createCompositeState(false));
+
+        private static final RenderType LINES = create("saphyra_story_highlight_lines",
+                DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.LINES, 256, false, false,
+                CompositeState.builder()
+                        .setShaderState(RENDERTYPE_LINES_SHADER)
+                        .setLineState(new RenderStateShard.LineStateShard(OptionalDouble.of(LINE_WIDTH)))
+                        .setLayeringState(VIEW_OFFSET_Z_LAYERING)
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                        .setOutputState(PARTICLES_TARGET)
+                        .setWriteMaskState(COLOR_WRITE)
+                        .setCullState(NO_CULL)
+                        .setDepthTestState(NO_DEPTH_TEST)
+                        .createCompositeState(false));
+
+        private HighlightTypes() {
+            super("", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, false, () -> {}, () -> {});
+        }
+    }
 
     private StoryHighlightRenderer() {
     }
 
     @SubscribeEvent
     public static void onRender(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             return;
         }
         List<BlockPos> containers = StoryHighlightState.containers();
@@ -56,35 +88,21 @@ public final class StoryHighlightRenderer {
         pose.pushPose();
         pose.translate(-cam.x, -cam.y, -cam.z);
 
-        RenderSystem.disableDepthTest();
-        RenderSystem.depthMask(false);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        PoseStack.Pose last = pose.last();
 
-        // translucent fill
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        BufferBuilder fill = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        Matrix4f m = pose.last().pose();
-        for (BlockPos p : containers) if (near(p, cam)) fillBox(fill, m, p, GOLD);
-        for (BlockPos p : targets) if (near(p, cam)) fillBox(fill, m, p, AQUA);
-        for (BlockPos p : locks) if (near(p, cam)) fillBox(fill, m, p, VIOLET);
-        draw(fill);
+        VertexConsumer fill = buffers.getBuffer(HighlightTypes.FILL);
+        for (BlockPos p : containers) if (near(p, cam)) fillBox(fill, last, p, GOLD);
+        for (BlockPos p : targets) if (near(p, cam)) fillBox(fill, last, p, AQUA);
+        for (BlockPos p : locks) if (near(p, cam)) fillBox(fill, last, p, VIOLET);
+        buffers.endBatch(HighlightTypes.FILL);
 
-        // solid outline
-        RenderSystem.setShader(GameRenderer::getRendertypeLinesShader);
-        RenderSystem.lineWidth(LINE_WIDTH);
-        BufferBuilder lines = Tesselator.getInstance().begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL);
+        VertexConsumer lines = buffers.getBuffer(HighlightTypes.LINES);
         for (BlockPos p : containers) if (near(p, cam)) LevelRenderer.renderLineBox(pose, lines, box(p), GOLD[0], GOLD[1], GOLD[2], 1.0f);
         for (BlockPos p : targets) if (near(p, cam)) LevelRenderer.renderLineBox(pose, lines, box(p), AQUA[0], AQUA[1], AQUA[2], 1.0f);
         for (BlockPos p : locks) if (near(p, cam)) LevelRenderer.renderLineBox(pose, lines, box(p), VIOLET[0], VIOLET[1], VIOLET[2], 1.0f);
-        draw(lines);
-        RenderSystem.lineWidth(1.0f);
+        buffers.endBatch(HighlightTypes.LINES);
 
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
-        RenderSystem.depthMask(true);
-        RenderSystem.enableDepthTest();
         pose.popPose();
     }
 
@@ -96,35 +114,27 @@ public final class StoryHighlightRenderer {
         return new AABB(p).inflate(0.005);
     }
 
-    private static void draw(BufferBuilder builder) {
-        MeshData mesh = builder.build();
-        if (mesh != null) {
-            BufferUploader.drawWithShader(mesh);
-        }
-    }
-
-    private static void fillBox(BufferBuilder b, Matrix4f m, BlockPos p, float[] c) {
+    private static void fillBox(VertexConsumer b, PoseStack.Pose pose, BlockPos p, float[] c) {
         AABB a = box(p);
         float x0 = (float) a.minX, y0 = (float) a.minY, z0 = (float) a.minZ;
         float x1 = (float) a.maxX, y1 = (float) a.maxY, z1 = (float) a.maxZ;
         float r = c[0], g = c[1], bl = c[2], al = FILL_ALPHA;
-        // -Y, +Y, -Z, +Z, -X, +X
-        quad(b, m, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, r, g, bl, al);
-        quad(b, m, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0, r, g, bl, al);
-        quad(b, m, x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0, r, g, bl, al);
-        quad(b, m, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, r, g, bl, al);
-        quad(b, m, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, r, g, bl, al);
-        quad(b, m, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1, r, g, bl, al);
+        quad(b, pose, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, r, g, bl, al);
+        quad(b, pose, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0, r, g, bl, al);
+        quad(b, pose, x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0, r, g, bl, al);
+        quad(b, pose, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, r, g, bl, al);
+        quad(b, pose, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, r, g, bl, al);
+        quad(b, pose, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1, r, g, bl, al);
     }
 
-    private static void quad(BufferBuilder b, Matrix4f m,
+    private static void quad(VertexConsumer b, PoseStack.Pose pose,
                              float ax, float ay, float az, float bx, float by, float bz,
                              float cx, float cy, float cz, float dx, float dy, float dz,
                              float r, float g, float bl, float a) {
-        b.addVertex(m, ax, ay, az).setColor(r, g, bl, a);
-        b.addVertex(m, bx, by, bz).setColor(r, g, bl, a);
-        b.addVertex(m, cx, cy, cz).setColor(r, g, bl, a);
-        b.addVertex(m, dx, dy, dz).setColor(r, g, bl, a);
+        b.addVertex(pose, ax, ay, az).setColor(r, g, bl, a).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
+        b.addVertex(pose, bx, by, bz).setColor(r, g, bl, a).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
+        b.addVertex(pose, cx, cy, cz).setColor(r, g, bl, a).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
+        b.addVertex(pose, dx, dy, dz).setColor(r, g, bl, a).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
     }
 
     @SubscribeEvent

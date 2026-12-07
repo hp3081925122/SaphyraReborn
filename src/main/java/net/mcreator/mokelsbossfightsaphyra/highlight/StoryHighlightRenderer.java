@@ -9,6 +9,7 @@ import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
@@ -45,11 +46,13 @@ public final class StoryHighlightRenderer {
 
     public static final RenderType HIGHLIGHT_FILL = RenderType.create("saphyra_story_highlight_fill",
             RenderSetup.builder(HIGHLIGHT_FILL_PIPELINE)
+                    .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
                     .sortOnUpload()
                     .createRenderSetup());
 
     public static final RenderType HIGHLIGHT_LINES = RenderType.create("saphyra_story_highlight_lines",
             RenderSetup.builder(HIGHLIGHT_LINE_PIPELINE)
+                    .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
                     .createRenderSetup());
 
     private static int lastLoggedHash;
@@ -65,7 +68,7 @@ public final class StoryHighlightRenderer {
     }
 
     @SubscribeEvent
-    public static void onRender(RenderLevelStageEvent.AfterTranslucentBlocks event) {
+    public static void onRender(RenderLevelStageEvent.AfterTranslucentParticles event) {
         List<BlockPos> containers = StoryHighlightState.containers();
         List<BlockPos> targets = StoryHighlightState.targets();
         List<BlockPos> locks = KeyLockHighlight.locks();

@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.List;
 import java.util.OptionalDouble;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
@@ -35,17 +36,18 @@ public final class StoryHighlightRenderer {
     private static final float[] VIOLET = {0.85f, 0.3f, 1.0f};
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
 
-    // 使用原版实体发光管线与粒子目标，确保在 Iris 等光影下正常渲染且可透视显示
+    // 使用原版粒子着色器与粒子目标，确保在 Iris 等光影下正常渲染且保留准确颜色
     private static final class HighlightTypes extends RenderType {
+        private static final ShaderStateShard PARTICLE_VFX_SHADER = new ShaderStateShard(GameRenderer::getParticleShader);
+
         private static final RenderType FILL = create("saphyra_story_highlight_fill",
-                DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, true,
+                DefaultVertexFormat.PARTICLE, VertexFormat.Mode.QUADS, 256, false, true,
                 CompositeState.builder()
-                        .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+                        .setShaderState(PARTICLE_VFX_SHADER)
                         .setTextureState(new TextureStateShard(WHITE, false, false))
                         .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
                         .setCullState(NO_CULL)
                         .setLightmapState(LIGHTMAP)
-                        .setOverlayState(OVERLAY)
                         .setDepthTestState(NO_DEPTH_TEST)
                         .setWriteMaskState(COLOR_WRITE)
                         .setOutputState(PARTICLES_TARGET)
@@ -131,10 +133,10 @@ public final class StoryHighlightRenderer {
                              float ax, float ay, float az, float bx, float by, float bz,
                              float cx, float cy, float cz, float dx, float dy, float dz,
                              float r, float g, float bl, float a) {
-        b.addVertex(pose, ax, ay, az).setColor(r, g, bl, a).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
-        b.addVertex(pose, bx, by, bz).setColor(r, g, bl, a).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
-        b.addVertex(pose, cx, cy, cz).setColor(r, g, bl, a).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
-        b.addVertex(pose, dx, dy, dz).setColor(r, g, bl, a).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0f, 1.0f, 0.0f);
+        b.addVertex(pose, ax, ay, az).setUv(0.0f, 0.0f).setColor(r, g, bl, a).setLight(FULL_BRIGHT);
+        b.addVertex(pose, bx, by, bz).setUv(1.0f, 0.0f).setColor(r, g, bl, a).setLight(FULL_BRIGHT);
+        b.addVertex(pose, cx, cy, cz).setUv(1.0f, 1.0f).setColor(r, g, bl, a).setLight(FULL_BRIGHT);
+        b.addVertex(pose, dx, dy, dz).setUv(0.0f, 1.0f).setColor(r, g, bl, a).setLight(FULL_BRIGHT);
     }
 
     @SubscribeEvent

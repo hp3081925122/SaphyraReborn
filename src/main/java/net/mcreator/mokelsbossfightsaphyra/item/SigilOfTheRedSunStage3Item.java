@@ -21,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.AABB;
@@ -38,13 +39,26 @@ public class SigilOfTheRedSunStage3Item extends Item {
         super.appendHoverText(itemstack, context, display, list, flag);
         list.accept(Component.translatable("text.saphyra_reborn.hardcoded.8c7a1e042576"));
         list.accept(Component.translatable("text.saphyra_reborn.story.sigil3_hint"));
+        StructureResetHelper.addHint(list);
         list.accept(Component.literal(""));
         list.accept(Component.translatable("text.saphyra_reborn.hardcoded.d38b85ee6dba"));
     }
 
     @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player != null && player.isShiftKeyDown()) {
+            return StructureResetHelper.tryReset(context.getLevel(), player);
+        }
+        return super.useOn(context);
+    }
+
+    @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (player.isShiftKeyDown()) {
+            return StructureResetHelper.tryReset(level, player);
+        }
         if (!(level instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;
         }
@@ -59,7 +73,7 @@ public class SigilOfTheRedSunStage3Item extends Item {
         BlockPos pos = player.blockPosition().relative(player.getDirection(), 4);
         server.sendParticles(MokelsBossfightSaphyraModParticleTypes.REDFLAME_PARTICLE.get(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 300, 0.4, 1.5, 0.4, 0.05);
         server.playSound(null, pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.6f, 0.6f);
-        StoryDialog.say(server, "puppet_awakens");
+        StoryDialog.sayKey(server, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, StoryDialog.BOSS_RADIUS, "puppet_awakens");
         MokelsBossfightSaphyraModEntities.PUPPET_OF_YIVA_NEMOR.get().spawn(server, pos, EntitySpawnReason.MOB_SUMMONED);
         return InteractionResult.CONSUME;
     }

@@ -68,7 +68,7 @@ public class SaphyraSpawnOnEntityTickUpdateProcedure {
             MokelsBossfightSaphyraMod.queueServerWork(20, () -> {
                 if (entity.isAlive()) {
                     if (!world.isClientSide() && world.getServer() != null) {
-                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.e33cdf6a74a4"), false);
+                        StoryDialog.sayNear(world, entity, StoryDialog.BOSS_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.e33cdf6a74a4"));
                     }
                     if (world instanceof ServerLevel) {
                         ServerLevel _level1 = (ServerLevel)world;
@@ -78,7 +78,7 @@ public class SaphyraSpawnOnEntityTickUpdateProcedure {
                 MokelsBossfightSaphyraMod.queueServerWork(160, () -> {
                     if (entity.isAlive()) {
                         if (!world.isClientSide() && world.getServer() != null) {
-                            world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.02608f68c0b4"), false);
+                            StoryDialog.sayNear(world, entity, StoryDialog.BOSS_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.02608f68c0b4"));
                         }
                         if (world instanceof ServerLevel) {
                             ServerLevel _level2 = (ServerLevel)world;
@@ -88,7 +88,7 @@ public class SaphyraSpawnOnEntityTickUpdateProcedure {
                     MokelsBossfightSaphyraMod.queueServerWork(160, () -> {
                         if (entity.isAlive()) {
                             if (!world.isClientSide() && world.getServer() != null) {
-                                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.f51f30739c4d"), false);
+                                StoryDialog.sayNear(world, entity, StoryDialog.BOSS_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.f51f30739c4d"));
                             }
                             if (world instanceof ServerLevel) {
                                 ServerLevel _level3 = (ServerLevel)world;
@@ -98,7 +98,7 @@ public class SaphyraSpawnOnEntityTickUpdateProcedure {
                         MokelsBossfightSaphyraMod.queueServerWork(100, () -> {
                             if (entity.isAlive()) {
                                 if (!world.isClientSide() && world.getServer() != null) {
-                                    world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.f7c02d877843"), false);
+                                    StoryDialog.sayNear(world, entity, StoryDialog.BOSS_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.f7c02d877843"));
                                 }
                                 if (world instanceof ServerLevel) {
                                     ServerLevel _level4 = (ServerLevel)world;

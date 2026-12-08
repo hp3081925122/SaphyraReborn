@@ -34,16 +34,24 @@ public final class SigilLocate {
 
     public static void hint(java.util.function.Consumer<Component> tooltip, Target target) {
         tooltip.accept(Component.translatable("text.saphyra_reborn.story.locate_hint", Component.translatable(target.nameKey())).withStyle(ChatFormatting.GRAY));
+        StructureResetHelper.addHint(tooltip);
     }
 
     public static InteractionResult use(Level level, Player player, InteractionHand hand, Target target) {
         ItemStack stack = player.getItemInHand(hand);
+        if (player.isShiftKeyDown()) {
+            return StructureResetHelper.tryReset(level, player);
+        }
         InteractionResult result = locate(player, stack, target);
         return result == InteractionResult.SUCCESS ? InteractionResult.SUCCESS : InteractionResult.FAIL;
     }
 
     public static InteractionResult useOn(UseOnContext context, Target target) {
-        return locate(context.getPlayer(), context.getItemInHand(), target);
+        Player player = context.getPlayer();
+        if (player != null && player.isShiftKeyDown()) {
+            return StructureResetHelper.tryReset(context.getLevel(), player);
+        }
+        return locate(player, context.getItemInHand(), target);
     }
 
     private static InteractionResult locate(Player player, ItemStack stack, Target target) {

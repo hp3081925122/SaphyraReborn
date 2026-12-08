@@ -5,16 +5,15 @@ import com.hp.saphyrareborn.entity.NamelessEntity;
 import com.hp.saphyrareborn.entity.PuppetOfYivaNemorEntity;
 import com.hp.saphyrareborn.entity.PutridRoseEntity;
 import com.hp.saphyrareborn.entity.WitchbossEntity;
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import org.hp.hpslib.entity.HpsCombatUtil;
+import org.hp.hpslib.entity.HpsEntityAttributes;
 
+// 首领基础属性一次性初始化与技能倍率伤害入口，委托 HPSlib 统一处理。
 @EventBusSubscriber(modid = "saphyra_reborn")
 public final class BossAttributes {
     public static final double SKILL_BASE_DAMAGE = 14.0;
@@ -24,12 +23,7 @@ public final class BossAttributes {
     }
 
     public static float skillDamage(Entity caster, double multiplier) {
-        double attack = SKILL_BASE_DAMAGE;
-        if (caster instanceof LivingEntity living && living.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
-            attack = living.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        }
-        double damage = attack * multiplier;
-        return Double.isFinite(damage) && damage > 0.0 ? (float) damage : 0.0f;
+        return HpsCombatUtil.scaledSkillDamage(caster, multiplier, SKILL_BASE_DAMAGE);
     }
 
     @SubscribeEvent
@@ -38,15 +32,19 @@ public final class BossAttributes {
             return;
         }
         BossConfig.Entry entry = entryFor(boss);
-        if (entry == null || boss.getPersistentData().getBooleanOr(APPLIED_KEY, false)) {
+        if (entry == null) {
             return;
         }
-        float ratio = boss.getMaxHealth() > 0.0f ? boss.getHealth() / boss.getMaxHealth() : 1.0f;
-        setBase(boss, Attributes.MAX_HEALTH, entry.maxHealth.get());
-        setBase(boss, Attributes.ATTACK_DAMAGE, entry.attackDamage.get());
-        setBase(boss, Attributes.ARMOR, entry.armor.get());
-        boss.setHealth(Math.max(1.0f, boss.getMaxHealth() * Math.min(1.0f, ratio)));
-        boss.getPersistentData().putBoolean(APPLIED_KEY, true);
+        HpsEntityAttributes.applyBaseStatsOnce(
+                boss,
+                APPLIED_KEY,
+                entry.maxHealth.get(),
+                entry.attackDamage.get(),
+                entry.armor.get(),
+                Double.NaN,
+                Double.NaN,
+                true
+        );
     }
 
     private static BossConfig.Entry entryFor(LivingEntity entity) {
@@ -66,12 +64,5 @@ public final class BossAttributes {
             return BossConfig.PUTRID_ROSE;
         }
         return null;
-    }
-
-    private static void setBase(LivingEntity entity, Holder<Attribute> attribute, double value) {
-        AttributeInstance instance = entity.getAttribute(attribute);
-        if (instance != null && Double.isFinite(value)) {
-            instance.setBaseValue(value);
-        }
     }
 }

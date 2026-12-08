@@ -1,0 +1,33 @@
+{
+  "startedUtc": "2026-12-08T01:39:15.464794+00:00",
+  "sha256": "a9eea006fe4939e0122cc32a3dcb1280d23481a89f1d7cf1af44384c8ea762bd",
+  "metadata": {
+    "changelog": "# 1.4.3\n\n- **Multiplayer Scoped Dialogue**: Replaced all 158 server-wide story/NPC/key/boss `broadcastSystemMessage` calls with same-dimension range-scoped delivery (32 blocks for NPC/key/door interactions, 64 blocks for Boss encounters), preventing chat spam for distant players on multiplayer servers.\n- **In-Place Story Structure Reset**: Sneak + Right-click with any stage of the **Sigil of the Red Sun** (including broken sigils) inside any of the 4 story structures (double-confirm within 10 seconds) to restore the structure's blocks, loot chests, NPCs, and Boss spawners for other players in multiplayer.\n  - Built-in safeguards: blocks reset while a Boss is alive inside, cleans up old mod entities & containers before restoring, and adds `[structure_reset]` config options (`enabled`, `cooldown_seconds`, `require_op`).\n\n---\n\n# 1.4.3\n\n- **多人服范围剧情台词**：将全部 158 处 NPC 对话、钥匙/门扉提示与 Boss 演出台词由全服广播改为同维度范围发送（NPC/门锁 32 格内、Boss 战 64 格内），解决多人服务器一人推剧情全服刷屏的问题。\n- **剧情结构原位重置**：在任意本模组剧情结构内，手持任意阶段的**赤日印记**（含破损赤日印记）潜行右键两次（10 秒内二次确认），即可原位还原该结构的方块、剧情宝箱、NPC 与 Boss 召唤体，方便多人服其他玩家重新体验主线与 Boss 战。\n  - 内置保护：结构内有存活 Boss 时禁止重置，重置前自动清理旧的本模组实体与容器残留，并在配置文件新增 `[structure_reset]` 配置段（`enabled` 总开关、`cooldown_seconds` 冷却秒数、`require_op` 仅管理员限制）。\n",
+    "changelogType": "markdown",
+    "displayName": "26.3-NeoForge-Saphyra Reborn-1.4.3",
+    "releaseType": "release",
+    "gameVersions": [
+      17045,
+      10150,
+      9638,
+      9639,
+      14454
+    ],
+    "relations": {
+      "projects": [
+        {
+          "slug": "geckolib",
+          "type": "requiredDependency"
+        },
+        {
+          "slug": "hpslib",
+          "type": "requiredDependency"
+        },
+        {
+          "slug": "jade",
+          "type": "optionalDependency"
+        }
+      ]
+    }
+  }
+}

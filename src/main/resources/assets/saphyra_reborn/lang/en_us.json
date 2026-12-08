@@ -435,5 +435,15 @@
   "text.saphyra_reborn.hint.manic_eye": "Give it to Linara at the Three Hallowed Towers",
   "text.saphyra_reborn.hint.puppet_of_yiva_remembrance": "Give it to Linara at the Fractured Clock Tower",
   "text.saphyra_reborn.story.linara_give_sigil_1": "Linara: Take this sigil to the Fractured Clock Tower.",
-  "text.saphyra_reborn.story.linara_give_sigil_2": "Linara: Use it inside the tower, then bring me what you find."
+  "text.saphyra_reborn.story.linara_give_sigil_2": "Linara: Use it inside the tower, then bring me what you find.",
+  "text.saphyra_reborn.story.structure_observatory": "Observatory",
+  "text.saphyra_reborn.story.reset_hint": "Sneak + Right-click inside a story structure to reset it (double-confirm)",
+  "text.saphyra_reborn.story.reset_disabled": "Story structure reset is disabled by server config.",
+  "text.saphyra_reborn.story.reset_need_op": "Only operators (permission level >= 2) can reset story structures.",
+  "text.saphyra_reborn.story.reset_not_in_structure": "You are not inside a Saphyra Reborn story structure.",
+  "text.saphyra_reborn.story.reset_boss_active": "Cannot reset %s while a boss is active inside.",
+  "text.saphyra_reborn.story.reset_cooldown": "%s reset is on cooldown. Try again in %s seconds.",
+  "text.saphyra_reborn.story.reset_confirm": "Sneak + Right-click again within 10s to reset %s (restores blocks, chests, and story entities).",
+  "text.saphyra_reborn.story.reset_done": "%s has been reset to its initial state.",
+  "text.saphyra_reborn.story.reset_failed": "Failed to reset %s (missing structure template or invalid data)."
 }

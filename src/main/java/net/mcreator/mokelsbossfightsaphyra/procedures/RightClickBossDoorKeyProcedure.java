@@ -63,7 +63,7 @@ public final class RightClickBossDoorKeyProcedure {
                 ItemStack held = player.getMainHandItem().is(warrior) ? player.getMainHandItem() : player.getOffhandItem();
                 held.shrink(1);
             }
-            message(world, "text.saphyra_reborn.door.opens");
+            message(world, x, y, z, "text.saphyra_reborn.door.opens");
             return;
         }
         boolean holdingKey = living.getMainHandItem().isEmpty() && living.getOffhandItem().isEmpty();
@@ -71,7 +71,7 @@ public final class RightClickBossDoorKeyProcedure {
             holdingKey |= living.getMainHandItem().is(key.get()) || living.getOffhandItem().is(key.get());
         }
         if (holdingKey) {
-            message(world, "text.saphyra_reborn.door.need_sinister_key");
+            message(world, x, y, z, "text.saphyra_reborn.door.need_sinister_key");
         }
     }
 
@@ -85,9 +85,7 @@ public final class RightClickBossDoorKeyProcedure {
         return typed.getPossibleValues().contains(value) ? target.setValue(typed, value) : target;
     }
 
-    private static void message(LevelAccessor world, String key) {
-        if (world.getServer() != null) {
-            world.getServer().getPlayerList().broadcastSystemMessage(Component.translatable(key), false);
-        }
+    private static void message(LevelAccessor world, double x, double y, double z, String key) {
+        StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, Component.translatable(key));
     }
 }

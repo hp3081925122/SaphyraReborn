@@ -60,7 +60,7 @@ public class LinaraGiveManicEyeProcedure {
                         sigil.setUnlimitedLifetime();
                         _sigilLevel.addFreshEntity(sigil);
                     }
-                    StoryDialog.sequence(world, 10, "linara_give_sigil_1", 60, "linara_give_sigil_2");
+                    StoryDialog.sequenceNear(world, entity, StoryDialog.DIALOG_RADIUS, 10, "linara_give_sigil_1", 60, "linara_give_sigil_2");
                 }
             }
             if (world instanceof ServerLevel) {

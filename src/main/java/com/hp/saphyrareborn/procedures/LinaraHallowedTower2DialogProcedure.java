@@ -17,40 +17,40 @@ public class LinaraHallowedTower2DialogProcedure {
         }
         MokelsBossfightSaphyraMod.queueServerWork(20, () -> {
             if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.7560f87a9c1a"), false);
+                StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.7560f87a9c1a"));
             }
             MokelsBossfightSaphyraMod.queueServerWork(100, () -> {
                 if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                    world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.9f35e05a8b10"), false);
+                    StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.9f35e05a8b10"));
                 }
                 MokelsBossfightSaphyraMod.queueServerWork(200, () -> {
                     if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.be31d199d4ff"), false);
+                        StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.be31d199d4ff"));
                     }
                     MokelsBossfightSaphyraMod.queueServerWork(120, () -> {
                         if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                            world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.cdab62ddd07d"), false);
+                            StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.cdab62ddd07d"));
                         }
                         MokelsBossfightSaphyraMod.queueServerWork(100, () -> {
                             if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.64df7e23b08b"), false);
+                                StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.64df7e23b08b"));
                             }
                             MokelsBossfightSaphyraMod.queueServerWork(80, () -> {
                                 if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                                    world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.d7b5b380c818"), false);
+                                    StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.d7b5b380c818"));
                                 }
                                 MokelsBossfightSaphyraMod.queueServerWork(80, () -> {
                                     if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.acdb0c1cc417"), false);
+                                        StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.acdb0c1cc417"));
                                     }
                                     MokelsBossfightSaphyraMod.queueServerWork(80, () -> {
                                         if (entity.isAlive() && !world.isClientSide() && world.getServer() != null) {
-                                            world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.54d45dc09b74"), false);
+                                            StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.54d45dc09b74"));
                                         }
                                         MokelsBossfightSaphyraMod.queueServerWork(120, () -> {
                                             if (entity.isAlive()) {
                                                 if (!world.isClientSide() && world.getServer() != null) {
-                                                    world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.a08809ae5164"), false);
+                                                    StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.a08809ae5164"));
                                                 }
                                                 if (entity instanceof LinaraEntity) {
                                                     ((LinaraEntity)entity).setAnimation("sky");
@@ -70,15 +70,15 @@ public class LinaraHallowedTower2DialogProcedure {
                                             }
                                             MokelsBossfightSaphyraMod.queueServerWork(160, () -> {
                                                 if (!world.isClientSide() && world.getServer() != null) {
-                                                    world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.784e5026bbf3"), false);
+                                                    StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.784e5026bbf3"));
                                                 }
                                                 MokelsBossfightSaphyraMod.queueServerWork(80, () -> {
                                                     if (!world.isClientSide() && world.getServer() != null) {
-                                                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0307fa5d6cce"), false);
+                                                        StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0307fa5d6cce"));
                                                     }
                                                     MokelsBossfightSaphyraMod.queueServerWork(100, () -> {
                                                         if (!world.isClientSide() && world.getServer() != null) {
-                                                            world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.3e503d80422a"), false);
+                                                            StoryDialog.sayNear(world, entity, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.3e503d80422a"));
                                                         }
                                                     });
                                                 });

@@ -36,7 +36,7 @@ public final class LinaraClockTowerProcedure {
 
     
     public static void intro(LevelAccessor world, Entity linara) {
-        StoryDialog.sequence(world,
+        StoryDialog.sequenceNear(world, linara, StoryDialog.DIALOG_RADIUS,
                 20, "linara_ct_1",
                 100, "linara_ct_2",
                 120, "linara_ct_3",
@@ -52,7 +52,7 @@ public final class LinaraClockTowerProcedure {
         vars.LinaraQuest = 2;
         vars.syncPlayerVariables(player);
 
-        int end = StoryDialog.sequence(world,
+        int end = StoryDialog.sequenceNear(world, linara, StoryDialog.DIALOG_RADIUS,
                 40, "linara_ct_5",
                 80, "linara_ct_6",
                 100, "linara_ct_7");

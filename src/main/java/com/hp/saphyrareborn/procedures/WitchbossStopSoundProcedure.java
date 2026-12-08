@@ -27,15 +27,15 @@ public class WitchbossStopSoundProcedure {
             com.hp.saphyrareborn.boss.BossMusic.stop(_level1, sourceentity.getX(), sourceentity.getY(), sourceentity.getZ(), null);
         }
         if (!world.isClientSide() && world.getServer() != null) {
-            world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.ee2c28c0ac25"), false);
+            StoryDialog.sayNear(world, entity, StoryDialog.BOSS_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.ee2c28c0ac25"));
         }
         MokelsBossfightSaphyraMod.queueServerWork(60, () -> {
             if (!world.isClientSide() && world.getServer() != null) {
-                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.ab329751d0a6"), false);
+                StoryDialog.sayNear(world, entity, StoryDialog.BOSS_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.ab329751d0a6"));
             }
             MokelsBossfightSaphyraMod.queueServerWork(80, () -> {
                 if (!world.isClientSide() && world.getServer() != null) {
-                    world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.02d68fd52055"), false);
+                    StoryDialog.sayNear(world, entity, StoryDialog.BOSS_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.02d68fd52055"));
                 }
             });
         });

@@ -435,5 +435,15 @@
   "text.saphyra_reborn.hint.manic_eye": "交给三座圣塔中的莉娜拉",
   "text.saphyra_reborn.hint.puppet_of_yiva_remembrance": "交给破碎钟楼中的莉娜拉",
   "text.saphyra_reborn.story.linara_give_sigil_1": "莉娜拉：把这枚印记带去破碎钟楼。",
-  "text.saphyra_reborn.story.linara_give_sigil_2": "莉娜拉：在钟楼里使用它，再把你得到的东西带来给我。"
+  "text.saphyra_reborn.story.linara_give_sigil_2": "莉娜拉：在钟楼里使用它，再把你得到的东西带来给我。",
+  "text.saphyra_reborn.story.structure_observatory": "观星台",
+  "text.saphyra_reborn.story.reset_hint": "在结构内潜行右键可重置当前结构（需二次确认）",
+  "text.saphyra_reborn.story.reset_disabled": "服务器已禁用剧情结构重置功能。",
+  "text.saphyra_reborn.story.reset_need_op": "仅管理员（权限等级 >= 2）可以重置剧情结构。",
+  "text.saphyra_reborn.story.reset_not_in_structure": "你当前不在本模组的剧情结构范围内。",
+  "text.saphyra_reborn.story.reset_boss_active": "【%s】内仍有 Boss 正在战斗，无法重置。",
+  "text.saphyra_reborn.story.reset_cooldown": "【%s】重置冷却中，请 %s 秒后再试。",
+  "text.saphyra_reborn.story.reset_confirm": "再次潜行右键以重置当前【%s】（将还原结构内方块、宝箱与剧情实体，10 秒内有效）。",
+  "text.saphyra_reborn.story.reset_done": "已将【%s】重置为初始状态。",
+  "text.saphyra_reborn.story.reset_failed": "未能重置【%s】（缺少结构模板或结构数据异常）。"
 }

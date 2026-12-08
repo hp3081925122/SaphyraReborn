@@ -124,7 +124,7 @@ public class RightClickKeyKnifeProcedure {
                                                                         _player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, (Container)_player.getInventory());
                                                                     }
                                                                     if (!world.isClientSide() && world.getServer() != null) {
-                                                                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.7c359237fd1e"), false);
+                                                                        StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.7c359237fd1e"));
                                                                     }
                                                                     break block66;
                                                                 }
@@ -144,7 +144,7 @@ public class RightClickKeyKnifeProcedure {
                                                                 if (itemStack13.getItem() != ItemStack.EMPTY.getItem()) break block68;
                                                             }
                                                             if (!world.isClientSide() && world.getServer() != null) {
-                                                                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"), false);
+                                                                StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"));
                                                             }
                                                             break block66;
                                                         }
@@ -164,7 +164,7 @@ public class RightClickKeyKnifeProcedure {
                                                         if (itemStack11.getItem() != MokelsBossfightSaphyraModItems.KEY_3.get()) break block70;
                                                     }
                                                     if (!world.isClientSide() && world.getServer() != null) {
-                                                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"), false);
+                                                        StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"));
                                                     }
                                                     break block66;
                                                 }
@@ -184,7 +184,7 @@ public class RightClickKeyKnifeProcedure {
                                                 if (itemStack9.getItem() != MokelsBossfightSaphyraModItems.KEY_4.get()) break block72;
                                             }
                                             if (!world.isClientSide() && world.getServer() != null) {
-                                                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"), false);
+                                                StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"));
                                             }
                                             break block66;
                                         }
@@ -204,7 +204,7 @@ public class RightClickKeyKnifeProcedure {
                                         if (itemStack7.getItem() != MokelsBossfightSaphyraModItems.HALLOWED_KEY_3.get()) break block74;
                                     }
                                     if (!world.isClientSide() && world.getServer() != null) {
-                                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"), false);
+                                        StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"));
                                     }
                                     break block66;
                                 }
@@ -224,7 +224,7 @@ public class RightClickKeyKnifeProcedure {
                                 if (itemStack5.getItem() != MokelsBossfightSaphyraModItems.HALLOWED_KEY_1.get()) break block76;
                             }
                             if (!world.isClientSide() && world.getServer() != null) {
-                                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"), false);
+                                StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"));
                             }
                             break block66;
                         }
@@ -244,7 +244,7 @@ public class RightClickKeyKnifeProcedure {
                         if (itemStack3.getItem() != MokelsBossfightSaphyraModItems.KEY_1.get()) break block78;
                     }
                     if (!world.isClientSide() && world.getServer() != null) {
-                        world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"), false);
+                        StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"));
                     }
                     break block66;
                 }
@@ -264,7 +264,7 @@ public class RightClickKeyKnifeProcedure {
                 if (itemStack.getItem() != MokelsBossfightSaphyraModItems.HALLOWED_KEY_2.get()) break block66;
             }
             if (!world.isClientSide() && world.getServer() != null) {
-                world.getServer().getPlayerList().broadcastSystemMessage((Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"), false);
+                StoryDialog.sayNear(world, x, y, z, StoryDialog.DIALOG_RADIUS, (Component)Component.translatable("text.saphyra_reborn.hardcoded.0b1828aaf248"));
             }
         }
     }

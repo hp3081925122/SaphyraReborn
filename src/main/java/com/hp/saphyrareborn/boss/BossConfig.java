@@ -26,6 +26,9 @@ public final class BossConfig {
     public static final ModConfigSpec.DoubleValue PUPPET_PHASE2_RATIO;
     public static final ModConfigSpec.DoubleValue PUPPET_PHASE2_CADENCE;
     public static final ModConfigSpec.DoubleValue PUPPET_PHASE2_NEW_SKILL_CHANCE;
+    public static final ModConfigSpec.BooleanValue STRUCTURE_RESET_ENABLED;
+    public static final ModConfigSpec.IntValue STRUCTURE_RESET_COOLDOWN_SECONDS;
+    public static final ModConfigSpec.BooleanValue STRUCTURE_RESET_REQUIRE_OP;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -61,6 +64,11 @@ public final class BossConfig {
         PUPPET_PHASE2_CADENCE = builder.comment("二阶段出招节奏倍率，越小出招越快").defineInRange("phase2_cadence", 0.75, 0.3, 1.0);
         PUPPET_PHASE2_NEW_SKILL_CHANCE = builder.comment("二阶段每个出招节点改用新招（炎狱双斩、十字炎刑）的概率").defineInRange("phase2_new_skill_chance", 0.34, 0.0, 1.0);
         builder.pop();
+        builder.pop();
+        builder.comment("多人服剧情结构重置配置（手持任意阶段赤日印记潜行右键触发）").push("structure_reset");
+        STRUCTURE_RESET_ENABLED = builder.comment("是否允许玩家使用赤日印记潜行右键重置当前所在的本模组结构").define("enabled", true);
+        STRUCTURE_RESET_COOLDOWN_SECONDS = builder.comment("同一座结构两次重置之间的冷却时间（秒），0 为无冷却").defineInRange("cooldown_seconds", 60, 0, 86400);
+        STRUCTURE_RESET_REQUIRE_OP = builder.comment("是否仅允许管理员（权限等级 >= 2）执行结构重置").define("require_op", false);
         builder.pop();
         SPEC = builder.build();
     }

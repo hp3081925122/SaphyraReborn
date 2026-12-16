@@ -1,0 +1,33 @@
+{
+  "startedUtc": "2026-12-16T02:54:06.299084+00:00",
+  "sha256": "6bc57387fce655798845e92c3e9ba8de286b68a133fbdf2ae36b9a236b5ec813",
+  "metadata": {
+    "changelog": "# 1.4.4\n\n- **Craftable Sigil of the Red Sun**: Added a shaped crafting recipe for the starting **Sigil of the Red Sun** (4 Gold Ingots in the corners, 4 Redstone Dust on the sides, and 1 Compass in the center), allowing players who lost or want an extra starting sigil to craft one directly.\n\n---\n\n# 1.4.4\n\n- **初始赤日印记合成配方**：为初始的**赤日印记**新增有序合成配方（四角金锭 ×4、四边红石粉 ×4、中心指南针 ×1），方便遗失初始印记或多人联机需要额外印记的玩家自行合成。\n",
+    "changelogType": "markdown",
+    "displayName": "26.1.2-NeoForge-Saphyra Reborn-1.4.4",
+    "releaseType": "release",
+    "gameVersions": [
+      16082,
+      10150,
+      9638,
+      9639,
+      14454
+    ],
+    "relations": {
+      "projects": [
+        {
+          "slug": "geckolib",
+          "type": "requiredDependency"
+        },
+        {
+          "slug": "hpslib",
+          "type": "requiredDependency"
+        },
+        {
+          "slug": "jade",
+          "type": "optionalDependency"
+        }
+      ]
+    }
+  }
+}

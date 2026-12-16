@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:gold_ingot",
+    "b": "minecraft:redstone",
+    "c": "minecraft:compass"
+  },
+  "result": {
+    "id": "saphyra_reborn:sigil_of_the_red_sun",
+    "count": 1
+  }
+}
